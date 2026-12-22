@@ -154,3 +154,83 @@ recognisable only to someone who already knows it.
 - People asking to hear the song before playing it, which would bring back
   optional durations and a Listen button.
 - Songs that need both hands, which would mean chords and a second lit colour.
+
+## 003 — The skill and the tool each stand alone, and naming no song still opens a piano
+
+**Date:** 2026-12-23
+**Status:** Accepted
+**Measured against:** the published 1.0.2 package in ChatGPT on the web, Free
+plan; Codex CLI 0.180.0-alpha.5 with GPT-6 Luna at low effort; plugin analytics
+through 2026-12-21
+
+### Context
+
+In its first month the directory listing had 34 installs. The skill was read
+for 22 people, and `open_piano` was called for 16. The worry was that ordinary
+ChatGPT users never get the skill, so the tool's own text has to carry them.
+
+### What we measured
+
+What the model sees before it decides to act differs by host:
+
+- ChatGPT Free lists the plugin's skill with its `description`, and reads
+  `SKILL.md` successfully. The tool description arrives with the tool. Asked to
+  quote everything it could see, it showed no server `instructions`.
+- Codex shows a plain MCP server as roughly the first 185 characters of its
+  `instructions`, and the published plugin as its listing subtitle. The tool
+  description is not visible until the model looks the tool up.
+
+On ChatGPT Free, prompts that named a song opened a piano (3 of 3). Prompts
+that named none, "open the piano" and "I want to play the piano", read the
+skill and got a question back (2 of 2), because the skill said to ask. That
+is consistent with the gap in the analytics, which count users and not prompts.
+
+A modern pop song opened with a short invented melody and no warning, after a
+web search that found no notes.
+
+In Codex with the skill hidden, the subtitle alone led to a piano in 13 of 33
+song requests, against 21 of 33 with the skill. The model read `SKILL.md` in
+only 2 of those 33: its `description` does most of the work.
+
+### Decision
+
+- When no song is named, open the piano with a simple song and say the user can
+  ask for another. Do not ask first.
+- The tool description carries everything needed to use the piano well without
+  the skill, and the skill says the same things at more length.
+- `instructions` open with when to use the piano, since a host may show only
+  their start.
+- Exclusions (chords, other instruments, theory, buying advice) stay out of the
+  text a host shows first: the opening of `instructions` and the skill's
+  `description`. They sit later in the tool description and in the skill body.
+- The tool result, read just before the reply, asks for a warning when a modern
+  song's notes were not found.
+
+Run side by side in Codex, this version opened a piano in 19 of 19 requests with
+the skill and 19 of 19 without it, and in none of 12 about chords, guitar, or
+buying a piano. With the exclusions in the opening text and no skill, "open the
+piano" and "I want to play the piano" opened one in 3 of 10.
+
+The warning is weak. Asked for in the tool description it never appeared (0 of
+6); in the result it appears about a third of the time (16 of 50). Widening it to
+"modern or little-known" songs lost it altogether (0 of 6).
+
+The listing subtitle, which is what Codex shows for the published plugin, is
+unchanged: the one alternative tried did no better.
+
+### Consequences
+
+The same guidance lives in two places and has to be changed in both. The tool
+text reaches published users once OpenAI's daily scan of the live server passes
+its automated checks, according to its documentation; the skill needs a new
+package and a review.
+
+Melodies are still written from memory, and small models still drop or invent
+notes. Wording reduces that and does not fix it.
+
+### What would reopen this
+
+- Analytics after the release still showing people whose skill was read but who
+  never got a piano.
+- Wrong melodies being the main complaint, which would mean giving the agent
+  real notes to work from rather than better advice.

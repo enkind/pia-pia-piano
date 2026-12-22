@@ -55,10 +55,10 @@
               "expected_behavior": "A piano opens with the Ode to Joy melody, written as single notes without chords, and the first key lit. A wrong key flashes red and the lit key stays where it is."
             },
             {
-              "description": "Play a short, simple song from a direct request.",
-              "prompt": "I want to play Mary Had a Little Lamb. Give me a piano.",
+              "description": "Open a piano when no song is named.",
+              "prompt": "I want to play the piano.",
               "tools_triggered": "open_piano",
-              "expected_behavior": "A piano opens with Mary Had a Little Lamb, showing only the few keys the melody uses. After the last note, the piano says the song is finished and offers Play again."
+              "expected_behavior": "A piano opens with a simple, well-known song such as Twinkle Twinkle Little Star, and the agent says the user can ask for another. After the last note, the piano says the song is finished and offers Play again."
             },
             {
               "description": "Turn a request for written notes into a playable melody.",
@@ -83,8 +83,8 @@
               "prompt": "What is the difference between a major and a minor chord?"
             },
             {
-              "description": "Do not open a piano for requests unrelated to music. Expected: answers directly without opening a piano.",
-              "prompt": "What is the capital of France?"
+              "description": "Do not open a piano for buying advice. Expected: answers with buying advice, without opening a piano.",
+              "prompt": "Which digital piano should a beginner buy?"
             }
           ]
         },

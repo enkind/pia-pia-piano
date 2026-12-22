@@ -57,3 +57,12 @@ Markers: `[ ]` not started · `[x]` done · `[!]` needs the maintainer
 - [x] Published; the listing is
       <https://chatgpt.com/plugins/plugin_asdk_app_6af40474b1208191982676e0aa681aa7>,
       linked from the site's install section
+
+## Next package
+
+- [ ] Release the skill that opens a piano when no song is named (decision 003)
+- [ ] Upload that release's ZIP to the existing plugin and submit it for review;
+      its review test cases now cover a request with no song and buying advice
+- [ ] Rescan the MCP server after the production release, and check that the new
+      tool description and `instructions` show as published
+- [ ] On ChatGPT Free, "open the piano" opens a piano instead of asking

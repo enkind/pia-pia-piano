@@ -16,7 +16,7 @@ The piano is a queue of notes, a keyboard, a lit key, red for a miss, Start over
 
 ## Agent-facing text
 
-The tool description and server instructions in `app/mcp/route.ts`, the tool result text, and `plugins/pia-pia-piano/skills/piano/SKILL.md` are agent instruction. Describe what the piano is and how to write a melody for it; do not script the conversation. After a published release, changing tools, schemas, or instructions is a reviewed change in the plugin directory.
+The tool description and server instructions in `app/mcp/route.ts`, the tool result text, and `plugins/pia-pia-piano/skills/piano/SKILL.md` are agent instruction. Describe what the piano is and how to write a melody for it; do not script the conversation. Hosts differ in which of these they show the model, so the tool must work without the skill: change guidance in both places (decision 003). After a published release, changed tools, schemas, and instructions go live only once they pass the plugin directory's checks, and a changed skill needs a new package and review.
 
 ## Website
 

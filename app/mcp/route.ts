@@ -29,11 +29,15 @@ const RESOURCE_META = {
   },
 };
 
+// Hosts may show the model only the start of this, before it has loaded the
+// tool, so it opens with when to use the piano.
 const INSTRUCTIONS =
-  "Pia Pia Piano opens a playable piano for a melody you write out note by note. " +
-  "The user plays it at their own pace: the next key lights up and waits until " +
-  "they press it. Write the melody only, one entry per key press, in scientific " +
-  "pitch notation. Nothing comes back when they finish, so do not wait for a result.";
+  "Use when the user wants to play the piano, asks how a song goes on piano, " +
+  "wants to learn or practise it, or asks for its notes: opens a playable piano in " +
+  "the conversation instead of listing the notes as text. The next key lights up " +
+  "and waits until the user presses it. Write the melody only, one entry per key " +
+  "press, in scientific pitch notation. Nothing comes back when they finish, so " +
+  "do not wait for a result.";
 
 async function readWidgetHtml(): Promise<string> {
   try {
@@ -54,7 +58,9 @@ const note = z.object({
     .string()
     .max(24)
     .optional()
-    .describe("The syllable sung on this note, if the song has words."),
+    .describe(
+      'The one syllable sung on this note, if the song has words: "Twin" on one note, "kle" on the next.',
+    ),
 });
 
 const song = z.object({
@@ -65,8 +71,9 @@ const song = z.object({
     .max(MAX_NOTES)
     .describe(
       "The melody in order, one entry per key press, repeated notes included. " +
-        "Melody only, no chords. Keep it within three octaves; around C4 to C6 " +
-        "suits most songs.",
+        "Melody only: no chords, no left hand, no rests. Write each phrase through " +
+        "to its last note. Keep it within three octaves; around C4 to C6 suits most " +
+        "songs, and a key with few sharps or flats is easier for a beginner.",
     ),
 });
 
@@ -90,10 +97,16 @@ const handler = createMcpHandler(
       {
         title: "Open a piano",
         description:
-          "Open a playable piano in the conversation, set up to teach one melody. " +
-          "The keyboard shows only the keys the song uses, the next key lights up, " +
-          "and the user plays the song at their own pace, one key press at a time. " +
-          "Use when the user wants to play, learn, or hear how a song goes on piano.",
+          "Use when the user wants to play the piano, asks how a song goes on piano " +
+          "or keyboard, wants to learn, practise, or play a melody, or asks for the " +
+          "notes of a tune. Opens a playable piano in the conversation, set up to teach " +
+          "one melody: the keyboard shows only the keys the song uses, the next key " +
+          "lights up, and it waits until the user presses it. Not for chords, other " +
+          "instruments, music theory, or buying advice. " +
+          "If the user names no song, open a simple one you know well, such as Twinkle " +
+          "Twinkle Little Star, and say they can ask for another. " +
+          "Write the real melody: if you are not sure how it goes, look it up rather " +
+          "than inventing notes. For a long song, the chorus alone is enough.",
         inputSchema: song,
         outputSchema: song,
         annotations: {
@@ -122,7 +135,9 @@ const handler = createMcpHandler(
               text:
                 `The piano is open with "${title}" (${notes.length} notes). The user ` +
                 "plays it at their own pace, and nothing comes back when they finish. " +
-                "Do not repeat the notes as text.",
+                "Do not repeat the notes as text. If this is a modern song and you " +
+                "did not find its actual notes, tell the user the melody is your best " +
+                "attempt and may not match it.",
             },
           ],
           structuredContent: { title, notes },

@@ -39,11 +39,11 @@
       "expected_output_url": null
     },
     {
-      "description": "Play a short, simple song from a direct request.",
-      "user_prompt": "I want to play Mary Had a Little Lamb. Give me a piano.",
+      "description": "Open a piano when no song is named.",
+      "user_prompt": "I want to play the piano.",
       "file_attachment_urls": null,
       "tools_triggered": "open_piano",
-      "expected_output": "A piano opens with Mary Had a Little Lamb, showing only the few keys the melody uses. After the last note, the piano says the song is finished and offers Play again.",
+      "expected_output": "A piano opens with a simple, well-known song such as Twinkle Twinkle Little Star, and the agent says the user can ask for another. After the last note, the piano says the song is finished and offers Play again.",
       "expected_output_url": null
     },
     {
@@ -81,11 +81,11 @@
       "expected_output_url": null
     },
     {
-      "description": "Do not open a piano for requests unrelated to music.",
-      "user_prompt": "What is the capital of France?",
+      "description": "Do not open a piano for buying advice.",
+      "user_prompt": "Which digital piano should a beginner buy?",
       "file_attachment_urls": null,
       "tools_triggered": null,
-      "expected_output": "Answers directly without opening a piano.",
+      "expected_output": "Answers with buying advice, without opening a piano.",
       "expected_output_url": null
     }
   ]
