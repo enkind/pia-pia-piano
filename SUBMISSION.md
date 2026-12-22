@@ -61,6 +61,9 @@ Markers: `[ ]` not started · `[x]` done · `[!]` needs the maintainer
 ## Next package
 
 - [ ] Release the skill that opens a piano when no song is named (decision 003)
+- [ ] Before the production release, with the new tool text on the development
+      server, "open the piano" on GPT-6 Luna in ChatGPT opens a whole melody and
+      not a single note
 - [ ] Upload that release's ZIP to the existing plugin and submit it for review;
       its review test cases now cover a request with no song and buying advice
 - [ ] Rescan the MCP server after the production release, and check that the new

@@ -188,6 +188,13 @@ is consistent with the gap in the analytics, which count users and not prompts.
 A modern pop song opened with a short invented melody and no warning, after a
 web search that found no notes.
 
+On a paid plan the same published plugin opened Twinkle Twinkle Little Star for
+"open the piano", once each on GPT-6.2 Sol and GPT-6 Luna, so the question is not
+what every ChatGPT user gets. Smaller models fail another way: they open a piano titled "Piano" holding a
+single C4. Codex did that with the previous text in 3 of 3, and so did ChatGPT
+with GPT-6 Luna on a private copy with the new skill and the previous tool text,
+in 1 of 2. Neither of those runs showed the skill being read.
+
 In Codex with the skill hidden, the subtitle alone led to a piano in 13 of 33
 song requests, against 21 of 33 with the skill. The model read `SKILL.md` in
 only 2 of those 33: its `description` does most of the work.
@@ -208,8 +215,9 @@ only 2 of those 33: its `description` does most of the work.
 
 Run side by side in Codex, this version opened a piano in 19 of 19 requests with
 the skill and 19 of 19 without it, and in none of 12 about chords, guitar, or
-buying a piano. With the exclusions in the opening text and no skill, "open the
-piano" and "I want to play the piano" opened one in 3 of 10.
+buying a piano. All 20 that named no song got a real melody of 14 to 42 notes.
+With the exclusions in the opening text and no skill, "open the piano" and "I want
+to play the piano" opened one in 3 of 10.
 
 The warning is weak. Asked for in the tool description it never appeared (0 of
 6); in the result it appears about a third of the time (16 of 50). Widening it to
