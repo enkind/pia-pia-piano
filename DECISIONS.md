@@ -229,9 +229,13 @@ unchanged: the one alternative tried did no better.
 ### Consequences
 
 The same guidance lives in two places and has to be changed in both. The tool
-text reaches published users once OpenAI's daily scan of the live server passes
-its automated checks, according to its documentation; the skill needs a new
-package and a review.
+text reaches published users once a scan of the live server passes OpenAI's
+automated checks: daily, or within a minute from Rescan in the portal. The skill
+needs a new package and a review.
+
+After 1.0.10 and a rescan, the two prompts that had got a question on ChatGPT Free
+each opened Twinkle Twinkle Little Star, once each, while the published skill
+still said to ask. The tool text was enough to change the behavior.
 
 Melodies are still written from memory, and small models still drop or invent
 notes. Wording reduces that and does not fix it.

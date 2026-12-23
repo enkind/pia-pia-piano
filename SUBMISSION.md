@@ -60,12 +60,17 @@ Markers: `[ ]` not started · `[x]` done · `[!]` needs the maintainer
 
 ## Next package
 
-- [ ] Release the skill that opens a piano when no song is named (decision 003)
-- [ ] Before the production release, with the new tool text on the development
-      server, "open the piano" on GPT-6 Luna in ChatGPT opens a whole melody and
-      not a single note
-- [ ] Upload that release's ZIP to the existing plugin and submit it for review;
-      its review test cases now cover a request with no song and buying advice
-- [ ] Rescan the MCP server after the production release, and check that the new
-      tool description and `instructions` show as published
-- [ ] On ChatGPT Free, "open the piano" opens a piano instead of asking
+- [x] Development server on 1.0.10-dev.1: GPT-6 Luna in ChatGPT opened a whole
+      melody for "open the piano" (3 of 3) and "I want to play the piano" (2 of 2)
+- [x] Released 1.0.10, the skill that opens a piano when no song is named
+      (decision 003), on 2026-12-23
+- [x] Rescanned the MCP server: the new tool description and `instructions` are
+      published, with no findings
+- [x] On ChatGPT Free, "open the piano" and "I want to play the piano" open a
+      piano instead of asking, with the 1.0.2 skill still live
+- [x] Uploaded the 1.0.10 ZIP as a draft; metadata and skill checks report no
+      findings
+- [!] Submit the 1.0.10 draft for review: the dialog asks the maintainer to agree
+      to OpenAI's terms and confirm five statements about the plugin. Once it is in
+      review, release nothing that changes tools, schemas, instructions, or the
+      widget.
