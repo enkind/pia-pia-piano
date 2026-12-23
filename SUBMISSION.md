@@ -70,7 +70,7 @@ Markers: `[ ]` not started · `[x]` done · `[!]` needs the maintainer
       piano instead of asking, with the 1.0.2 skill still live
 - [x] Uploaded the 1.0.10 ZIP as a draft; metadata and skill checks report no
       findings
-- [!] Submit the 1.0.10 draft for review: the dialog asks the maintainer to agree
-      to OpenAI's terms and confirm five statements about the plugin. Once it is in
-      review, release nothing that changes tools, schemas, instructions, or the
-      widget.
+- [x] Submitted 1.0.10 on 2026-12-23 with the same private note that the plugin
+      ships no song content; it was approved within minutes and published the same
+      day
+- [x] On ChatGPT Free with 1.0.10 live, "open the piano" opens a whole melody
